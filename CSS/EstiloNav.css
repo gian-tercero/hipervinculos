@@ -1,0 +1,114 @@
+/* Estilos generales de la barra de navegación */
+nav {
+    background: #FF8C00; /* Color naranja fuerte (similar al de la imagen) */
+    height: 80px;
+    width: 100%;
+    position: fixed; /* Mantiene la barra en la parte superior */
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo del logotipo */
+.enlace {
+    position: absolute;
+    padding: 10px 20px;
+}
+
+.navbar-logo {
+    height: 60px; /* Ajusta el tamaño del logo */
+    width: auto;
+}
+
+/* Estilos de la lista de enlaces */
+nav ul {
+    float: right;
+    margin-right: 20px;
+    list-style: none; /* Remueve los puntos de la lista */
+    display: flex; /* Alinea los elementos horizontalmente */
+    height: 100%;
+    align-items: center; /* Centra verticalmente */
+}
+
+nav ul li {
+    line-height: 80px;
+    margin: 0 5px;
+    display: flex; /* Para alinear el ícono y el texto */
+    align-items: center;
+}
+
+/* Estilos de los íconos (Font Awesome) */
+nav ul li i {
+    color: white; /* Color blanco para los íconos */
+    font-size: 18px;
+    margin-right: 5px;
+}
+
+/* Estilos de los hipervínculos */
+nav ul li a {
+    color: white; /* Color blanco para el texto */
+    font-size: 17px;
+    padding: 7px 13px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    text-decoration: none; /* Remueve el subrayado */
+    line-height: normal;
+}
+
+nav ul li a:hover {
+    background: #FFA500; /* Un tono un poco más claro al pasar el mouse */
+    transition: .5s;
+}
+
+/* Ocultar el checkbox y el botón de menú para escritorio */
+.checkbtn {
+    font-size: 30px;
+    color: white;
+    float: right;
+    line-height: 80px;
+    margin-right: 40px;
+    cursor: pointer;
+    display: none; /* Oculto por defecto */
+}
+
+#check {
+    display: none;
+}
+
+/* Media Query para pantallas más pequeñas (diseño responsivo) */
+@media (max-width: 952px) {
+    nav .enlace {
+        padding-left: 20px;
+    }
+    nav ul li a {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 858px) {
+    .checkbtn {
+        display: block; 
+    }
+    nav ul {
+        position: fixed;
+        width: 100%;
+        height: 100vh;
+        background: #333; 
+        top: 80px;
+        left: -100%; 
+        text-align: center;
+        transition: all .5s;
+        display: block; 
+    }
+    nav ul li {
+        display: block;
+        margin: 50px 0;
+        line-height: 30px;
+    }
+    nav ul li a {
+        font-size: 20px;
+    }
+    #check:checked ~ ul {
+        left: 0; 
+    }
+}
